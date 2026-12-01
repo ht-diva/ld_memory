@@ -8,6 +8,7 @@ region_buffer: 100000
 
 plink:
   maf: 0.01
+  mac: 20
   cpu: 2
   memory: 3500
   allow_snpid_annotation: False
