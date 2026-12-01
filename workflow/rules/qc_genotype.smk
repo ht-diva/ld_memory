@@ -3,7 +3,7 @@ rule qc_geno:
     input:
         vcf = rules.subset_geno.output.vcf,
     output:
-        pgen = ws_path("pgen/{locus}_maf.01.pgen"),
+        pgen = ws_path("pgen/{locus}_qced.pgen"),
         log  = ws_path("time/{locus}_qc_time.log"),
     params:
         region = lambda wc: expand_region(wc),
@@ -22,7 +22,7 @@ rule qc_geno:
         end={params.region[end]}
 
         echo "Extended region: $chr:$beg-$end"
-        echo "Converting VCF to PGEN..."
+        echo "Converting VCF to PGEN after imposing MAF filter..."
 
         /usr/bin/time -v -o {output.log} \
         singularity run "$SINGULARITY_DIR/plink2_latest.sif" plink2 \
