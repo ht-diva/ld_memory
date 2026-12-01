@@ -1,0 +1,21 @@
+
+from snakemake.utils import min_version
+
+##### set minimum snakemake version #####
+min_version("8.4.1")
+
+
+configfile: "config/config.yaml"
+
+
+include: "rules/input.smk"
+include: "rules/subset_genotype.smk"
+include: "rules/qc_genotype.smk"
+include: "rules/compute_ld.smk"
+
+
+rule all:
+    input:
+        expand(ws_path("vcf/{locus}.vcf.gz"), locus = data.locus),
+        expand(ws_path("pgen/{locus}_qced.pgen"), locus = data.locus),
+        expand(ws_path("ld/{locus}_ld.matrix"), locus = data.locus),
