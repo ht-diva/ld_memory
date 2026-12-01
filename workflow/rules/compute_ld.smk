@@ -10,6 +10,7 @@ rule compute_ld:
         region = lambda wc: expand_region(wc),
         prefix = lambda wc, input: input.pgen.replace(".pgen", ""),
         matrix = lambda wc, output: output.ld_matrix.replace(".matrix", ""),
+        annotation_flag = "--set-all-var-ids @:#:\$a:\$r" if config.get("allow_snpid_annotation", False) else "",
         mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"]
     shell:
@@ -28,6 +29,7 @@ rule compute_ld:
         /usr/bin/time -v -o {output.log} \
         singularity run "$SINGULARITY_DIR/plink2_latest.sif" plink2 \
         --r-unphased 'triangle' 'ref-based' \
+        {params.annotation_flag} \
         --pfile   {params.prefix} \
         --out     {params.matrix} \
         --chr     $chr \
