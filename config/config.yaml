@@ -1,0 +1,13 @@
+
+workspace: "results/test"
+sample_file: "config/believe_51k.sample"
+vcf_path: "/processing_data/shared_datasets/plasma_proteome/believe/genotypes/BELIEVE_imputed_data_Freeze_Two/HDS_by_chr/vcf_mac20_51k/"
+
+region_file: "config/test.csv"
+region_buffer: 100000
+
+plink:
+  maf: 0.01
+  cpu: 2
+  memory: 3500
+  allow_snpid_annotation: False
