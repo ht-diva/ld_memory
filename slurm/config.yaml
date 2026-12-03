@@ -20,7 +20,7 @@ default-resources:
     slurm_partition: cpuq
     mem_mb: attempt * 512
     threads: 1
-    runtime: attempt * 5
+    runtime: attempt * 10
 set-threads:
     harmonize_sumstats: *cores
     bgzip_tabix: *cores
@@ -32,8 +32,8 @@ set-resources:
         mem_mb: 512 + attempt * 512
         threads: *cores
     qc_geno:
-        mem_mb: 3000 + attempt * 1024
+        mem_mb: 2048 + attempt * 512
         threads: *cores
     compute_ld:
-        mem_mb: 2048 + attempt * 2048
+        mem_mb: 2048 + attempt * 512
         threads: *cores
