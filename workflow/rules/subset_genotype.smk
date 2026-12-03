@@ -11,6 +11,8 @@ rule subset_geno:
         mycpu = config["plink"]["cpu"]
     conda:
         "../envs/htslib.yaml"
+    benchmark:
+        ws_path("benchmarks/subset_geno/{locus}.tsv")
     shell:
         """
         source /exchange/healthds/singularity_functions

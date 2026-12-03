@@ -11,6 +11,8 @@ rule qc_geno:
         maf   = config["plink"]["maf"],
         mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"],
+    benchmark:
+        ws_path("benchmarks/qc_geno/{locus}.tsv")
     shell:
         """
         source /exchange/healthds/singularity_functions

@@ -12,6 +12,8 @@ rule compute_ld:
         annotation_flag = "--set-all-var-ids @:#:\$a:\$r" if config.get("allow_snpid_annotation", False) else "",
         mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"]
+    benchmark:
+        ws_path("benchmarks/compute_ld/{locus}.tsv")
     shell:
         """
         source /exchange/healthds/singularity_functions
