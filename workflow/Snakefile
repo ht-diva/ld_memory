@@ -2,7 +2,7 @@
 from snakemake.utils import min_version
 
 ##### set minimum snakemake version #####
-min_version("8.4.1")
+min_version("8.11.0") # --benchmark-extended support
 
 
 configfile: "config/config.yaml"
