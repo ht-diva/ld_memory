@@ -13,6 +13,8 @@ rule subset_geno:
         mycpu = config["plink"]["cpu"]
     conda:
         "../envs/htslib.yaml"
+    resources:
+        runtime = lambda wc, attempt: attempt * 60,
     benchmark:
         ws_path("benchmarks/subset_geno/{locus}.tsv")
     shell:

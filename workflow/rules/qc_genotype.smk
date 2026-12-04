@@ -14,6 +14,8 @@ rule qc_geno:
         mymem = config["plink"]["memory"],
     benchmark:
         ws_path("benchmarks/qc_geno/{locus}.tsv")
+    resources:
+        runtime = lambda wc, attempt: attempt * 60,
     shell:
         """
         set -euo pipefail

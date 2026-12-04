@@ -14,6 +14,8 @@ rule compute_ld:
         mymem = config["plink"]["memory"]
     benchmark:
         ws_path("benchmarks/compute_ld/{locus}.tsv")
+    resources:
+        runtime = lambda wc, attempt: attempt * 60,
     shell:
         """
         source /exchange/healthds/singularity_functions

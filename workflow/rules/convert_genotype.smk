@@ -12,6 +12,8 @@ rule convert_genotype:
         mac   = config["plink"]["mac"],
         mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"],
+    resources:
+        runtime = lambda wc, attempt: attempt * 60,
     shell:
         """
         source /exchange/healthds/singularity_functions
