@@ -10,7 +10,6 @@ rule qc_geno:
     params:
         prefix = lambda wc, output: output.pgen.replace(".pgen", ""),
         maf   = config["plink"]["maf"],
-        mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"],
     benchmark:
         ws_path("benchmarks/qc_geno/{locus}.tsv")
@@ -37,7 +36,7 @@ rule qc_geno:
         --out  {params.prefix} \
         --maf  {params.maf} \
         --make-pgen \
-        --threads {params.mycpu} \
+        --threads {threads} \
         --memory  {params.mymem}
 
         

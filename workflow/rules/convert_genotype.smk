@@ -10,7 +10,6 @@ rule convert_genotype:
         iprefix = lambda wc, input: input.pgen.replace(".pgen", ""),
         oprefix = lambda wc, output: output.vcf.replace(".vcf.gz", ""),
         mac   = config["plink"]["mac"],
-        mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"],
     resources:
         runtime = lambda wc, attempt: attempt * 60,
@@ -28,7 +27,7 @@ rule convert_genotype:
           --mac     {params.mac} \
           --pfile   {params.iprefix} \
           --out     {params.oprefix} \
-          --threads {params.mycpu} \
+          --threads {threads} \
           --memory  {params.mymem}
 
 
@@ -36,7 +35,7 @@ rule convert_genotype:
         echo "Now indexing VCF..."
 
         if [[ $? -eq 0 ]]; then
-            tabix -f -@ {params.mycpu} -p vcf  {output.vcf}
+            tabix -f -@ {threads} -p vcf  {output.vcf}
         fi
 
         echo "Successfully indexed VCF."

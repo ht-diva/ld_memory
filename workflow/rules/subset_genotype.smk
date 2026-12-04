@@ -10,7 +10,6 @@ rule subset_geno:
         counts = temp(ws_path("report/{locus}_variant_counts.tsv")),
     params:
         region = lambda wc: expand_region(wc),
-        mycpu = config["plink"]["cpu"]
     conda:
         "../envs/htslib.yaml"
     resources:
@@ -39,13 +38,13 @@ rule subset_geno:
         tabix {input.vcf} \
             $chr:$beg-$end \
             -h \
-            --threads {params.mycpu} \
+            --threads {threads} \
         | bgzip > {output.vcf}
 
         echo "Successfully subsetted VCF."
 
         /usr/bin/time -v -o {output.log_index} \
-        tabix -f -@ {params.mycpu} -p vcf {output.vcf} 
+        tabix -f -@ {threads} -p vcf {output.vcf} 
         
         echo "Successfully indexed VCF."
         
