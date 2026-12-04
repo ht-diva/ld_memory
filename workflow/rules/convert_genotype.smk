@@ -16,17 +16,18 @@ rule convert_genotype:
         """
         source /exchange/healthds/singularity_functions
 
-        echo "Converting PLINK2 binary genotype to VCF: chr{params.chrom}"
+        echo "Converting PGEN to VCF: {input.pgen}"
 
         /usr/bin/time -v -o {output.log} \
-        singularity run "$SINGULARITY_DIR/plink2_latest.sif" plink2 \
-        --export  vcf 'bgz' 'vcf-dosage=DS-force' 'id-paste=iid' 'id-delim=-' \
-        --keep    {input.sample} \
-        --mac     {params.mac} \
-        --pfile   {params.iprefix} \
-        --out     {params.oprefix} \
-        --threads {params.mycpu} \
-        --memory  {params.mymem}
+        singularity run "$SINGULARITY_DIR/plink2_latest.sif" \
+        plink2 \
+          --export  vcf 'bgz' 'vcf-dosage=DS-force' 'id-paste=iid' 'id-delim=-' \
+          --keep    {input.sample} \
+          --mac     {params.mac} \
+          --pfile   {params.iprefix} \
+          --out     {params.oprefix} \
+          --threads {params.mycpu} \
+          --memory  {params.mymem}
 
 
         echo "Successfully converted PGEN to VCF: {output.vcf}"
@@ -36,6 +37,6 @@ rule convert_genotype:
             tabix -f -@ {params.mycpu} -p vcf  {output.vcf}
         fi
 
-        echo "Successfully indexed VCF: {output.vcf}.tbi"
+        echo "Successfully indexed VCF."
         date
         """
