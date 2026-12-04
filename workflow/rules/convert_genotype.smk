@@ -11,6 +11,8 @@ rule convert_genotype:
         oprefix = lambda wc, output: output.vcf.replace(".vcf.gz", ""),
         mac   = config["plink"]["mac"],
         mymem = config["plink"]["memory"],
+    benchmark:
+        ws_path("benchmarks/convert_genotype/chr{chrom}.tsv")
     resources:
         runtime = lambda wc, attempt: attempt * 600,
     shell:
