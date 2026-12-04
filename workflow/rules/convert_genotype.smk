@@ -12,7 +12,7 @@ rule convert_genotype:
         mac   = config["plink"]["mac"],
         mymem = config["plink"]["memory"],
     resources:
-        runtime = lambda wc, attempt: attempt * 60,
+        runtime = lambda wc, attempt: attempt * 600,
     shell:
         """
         source /exchange/healthds/singularity_functions
