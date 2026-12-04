@@ -21,12 +21,22 @@ data = (
     .sort_index()
 )
 
+input_chrs = sorted(data["chr"].unique())
+
 def ws_path(file_path):
     return str(Path(config.get("workspace"), file_path))
 
 # return locus of locuseq
 def get_locus(wildcards):
     return str(data.loc[wildcards, "locus"])
+
+def get_pgen(wildcards):
+    path = config.get("pgen_path")
+    filename = f"{path}/chr{wildcards.chrom}.pgen"
+    return str(Path(filename))
+
+def out_path(file_path):
+    return str(Path(config.get("vcf_path"), file_path))
 
 # return genotype
 def get_geno(wildcards):

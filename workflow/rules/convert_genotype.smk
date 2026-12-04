@@ -4,11 +4,11 @@ rule convert_genotype:
         pgen   = get_pgen,
         sample = config["sample_file"],
     output:
-        vcf = ws_path("vcf/chr${chr}.vcf.gz"),
-        log = ws_path("vcf/chr${chr}_conversion_time.log"),
+        vcf = out_path("chr{chrom}.vcf.gz"),
+        log = out_path("chr{chrom}_conversion_time.log"),
     params:
-        prefix = lambda wc, output: output.pgen.replace(".vcf.gz", ""),
-        chrom = "{chr}",
+        iprefix = lambda wc, input: input.pgen.replace(".pgen", ""),
+        oprefix = lambda wc, output: output.vcf.replace(".vcf.gz", ""),
         mac   = config["plink"]["mac"],
         mycpu = config["plink"]["cpu"],
         mymem = config["plink"]["memory"],
@@ -23,8 +23,8 @@ rule convert_genotype:
         --export  vcf 'bgz' 'vcf-dosage=DS-force' 'id-paste=iid' 'id-delim=-' \
         --keep    {input.sample} \
         --mac     {params.mac} \
-        --pfile   {input.pgen} \
-        --out     {params.prefix} \
+        --pfile   {params.iprefix} \
+        --out     {params.oprefix} \
         --threads {params.mycpu} \
         --memory  {params.mymem}
 
