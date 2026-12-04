@@ -23,14 +23,16 @@ default-resources:
     threads: 1
     runtime: attempt * 10
 set-threads:
-    harmonize_sumstats: *cores
-    bgzip_tabix: *cores
+    convert_genotype: *cores
+    subset_geno: *cores
+    qc_geno: *cores
+    compute_ld: *cores
 set-resources:
+    convert_genotype:
+        mem_mb: 3500 + attempt * 512
+        threads: *cores
     subset_geno:
         mem_mb: 256 + attempt * 256
-        threads: *cores
-    convert_genotype:
-        mem_mb: 512 + attempt * 512
         threads: *cores
     qc_geno:
         mem_mb: 2048 + attempt * 512
