@@ -9,14 +9,25 @@ configfile: "config/config.yaml"
 
 
 include: "rules/input.smk"
-include: "rules/subset_genotype.smk"
-include: "rules/qc_genotype.smk"
-include: "rules/compute_ld.smk"
 include: "rules/runtime_tracking.smk"
 
+if config.get("run", {}).get("pgen2vcf"):
 
-rule all:
-    input:
-        expand(ws_path("vcf/{locus}.vcf.gz"), locus = data.locus),
-        expand(ws_path("pgen/{locus}_qced.pgen"), locus = data.locus),
-        expand(ws_path("ld/{locus}_ld.matrix"), locus = data.locus),
+    include: "rules/convert_genotype.smk"
+
+    rule all:
+        input:
+            expand(out_path("chr{chrom}.vcf.gz"), chrom = input_chrs)
+
+else:
+
+    include: "rules/subset_genotype.smk"
+    include: "rules/qc_genotype.smk"
+    include: "rules/compute_ld.smk"
+
+    rule all:
+        input:
+            expand(ws_path("vcf/{locus}.vcf.gz"), locus = data.locus),
+            expand(ws_path("pgen/{locus}_qced.pgen"), locus = data.locus),
+            expand(ws_path("ld/{locus}_ld.matrix"), locus = data.locus),
+
