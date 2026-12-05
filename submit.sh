@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name ld_mem
-#SBATCH --output %j_test.log
+#SBATCH --output %j_ld.log
 #SBATCH --partition cpuq
 #SBATCH --cpus-per-task 1
 #SBATCH --mem 1G
