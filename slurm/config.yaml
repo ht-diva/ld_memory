@@ -35,8 +35,8 @@ set-resources:
         mem_mb: 256 + attempt * 256
         threads: *cores
     qc_geno:
-        mem_mb: 2048 + attempt * 512
+        mem_mb: 3500 + attempt * 512
         threads: *cores
     compute_ld:
-        mem_mb: 2048 + attempt * 512
+        mem_mb: 3500 + attempt * 512
         threads: *cores
