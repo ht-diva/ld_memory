@@ -1,13 +1,13 @@
 
 run:
-  pgen2vcf: False
+  pgen2vcf: True
 
-workspace: "results/largest_loci"
+workspace: "results/chr20n22"
 sample_file: "config/believe_51k.sample"
 pgen_path: "/processing_data/shared_datasets/plasma_proteome/believe/genotypes/BELIEVE_imputed_data_Freeze_Two/HDS_by_chr/"
 vcf_path:  "/processing_data/shared_datasets/plasma_proteome/believe/genotypes/BELIEVE_imputed_data_Freeze_Two/HDS_by_chr/vcf_mac8_51k/"
 
-region_file: "config/believe_loci_largest.csv"
+region_file: "config/believe_loci_uniq_cis_bgen_4TRE.csv"
 region_buffer: 100000
 
 plink:
