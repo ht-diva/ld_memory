@@ -1,8 +1,8 @@
 
 run:
-  pgen2vcf: True
+  pgen2vcf: False
 
-workspace: "results/chr20n22"
+workspace: "results/largest_loci"
 sample_file: "config/believe_51k.sample"
 pgen_path: "/processing_data/shared_datasets/plasma_proteome/believe/genotypes/BELIEVE_imputed_data_Freeze_Two/HDS_by_chr/"
 vcf_path:  "/processing_data/shared_datasets/plasma_proteome/believe/genotypes/BELIEVE_imputed_data_Freeze_Two/HDS_by_chr/vcf_mac8_51k/"
